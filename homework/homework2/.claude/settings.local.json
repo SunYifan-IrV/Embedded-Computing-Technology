@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ruyisdk.cn)",
+      "WebFetch(domain:www.cnx-software.com)",
+      "WebFetch(domain:www.eswincomputing.com)",
+      "WebFetch(domain:documentation-armsom.vercel.app)",
+      "Bash(python -c \"import docx; print\\('python-docx', docx.__version__\\)\")",
+      "Bash(python generate_report.py)",
+      "Bash(cd *)"
+    ]
+  }
+}

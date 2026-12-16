@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip --version)",
+      "Bash(python -c \"import docx; print\\('python-docx OK', docx.__version__\\)\")",
+      "WebSearch",
+      "Bash(pip install *)",
+      "WebFetch(domain:www.heliguy.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(python generate_report.py)",
+      "Bash(cd *)"
+    ]
+  }
+}

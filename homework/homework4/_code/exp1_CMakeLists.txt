@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.16)
+project(raspi_mpu6050 LANGUAGES C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+find_package(Threads REQUIRED)
+
+# eMPL 6.1 驱动目录
+set(MOTION_DRIVER_DIR ${CMAKE_CURRENT_SOURCE_DIR}/motion_driver_6.1)
+
+add_executable(raspi_mpu6050
+    main.c
+    ${MOTION_DRIVER_DIR}/inv_mpu.c
+    ${MOTION_DRIVER_DIR}/inv_mpu_dmp_motion_driver.c
+)
+
+target_include_directories(raspi_mpu6050 PRIVATE
+    ./
+    ${MOTION_DRIVER_DIR}
+)
+
+# 使能驱动宏开关
+target_compile_definitions(raspi_mpu6050 PRIVATE
+    MPU6050
+    MOTION_DRIVER_TARGET_LINUX
+)
+
+target_link_libraries(raspi_mpu6050 PRIVATE Threads::Threads m)
+
+target_compile_options(raspi_mpu6050 PRIVATE -O2)
+
+set_source_files_properties(main.c PROPERTIES COMPILE_OPTIONS "-Wall;-Wextra")
+set_source_files_properties(
+    ${MOTION_DRIVER_DIR}/inv_mpu.c
+    ${MOTION_DRIVER_DIR}/inv_mpu_dmp_motion_driver.c
+    PROPERTIES COMPILE_OPTIONS "-w"
+)
